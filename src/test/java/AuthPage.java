@@ -1,3 +1,4 @@
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -25,14 +26,17 @@ public class AuthPage {
         this.driver = driver;
     }
 
+    @Step("Клик по ссылке 'Зарегистрироваться'")
     public void clickRegistrButton(){
         driver.findElement(registrButton).click();
     }
 
+    @Step("Клик по ссылке 'Войти'")
     public void clickLoginButton(){
         driver.findElement(loginButton1).click();
     }
 
+    @Step("Клик по ссылке 'Восстановить пароль'")
     public void clickResetButton(){
         driver.findElement(resetButton).click();
     }
@@ -55,11 +59,14 @@ public class AuthPage {
         return errorElement.getText();
     }
 
+    @Step("Клик по кнопке 'Выход'")
     public void clickExitButton(){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(exitButton));
         btn.sendKeys(Keys.ENTER);
     }
+
+    @Step("Авторизация пользователя")
     public void logAuth (String email1, String password1){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
@@ -71,6 +78,8 @@ public class AuthPage {
                 ExpectedConditions.urlContains("/login")
         ));
     }
+
+    @Step("Регистрация пользователя")
     public void registrAuth(String name1, String email1 , String password1){
         driver.findElement(name).click();
         driver.findElement(name).sendKeys(name1);

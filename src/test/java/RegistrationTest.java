@@ -3,11 +3,7 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
-
-import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -23,38 +19,18 @@ public class RegistrationTest extends BaseTest {
         browserStart();
     }
 
-    @ParameterizedTest
-    @MethodSource("order")
-    public void authTest(String name, String emailFromParams, String passwordFromParams) {
-        this.email = emailFromParams;
-        this.password = passwordFromParams;
+    @Test
+    public void authTest() {
+        email = "lolik@test.ru";
+        password = "12345678";
 
         AuthPage ap = new AuthPage(driver);
         HomePage hp = new HomePage(driver);
 
-        clickMainButtonAuth(hp);
-        clickRegistrButton(ap);
-        registrAuth(ap, name, emailFromParams, passwordFromParams);
-        checkLoginPage(ap);
-    }
-
-    @Step("Клик по кнопке 'Войти в аккаунт' на главной")
-    void clickMainButtonAuth(HomePage hp) {
         hp.clickMainButtonAuth();
-    }
-
-    @Step("Клик по ссылке 'Зарегистрироваться'")
-    void clickRegistrButton(AuthPage ap) {
         ap.clickRegistrButton();
-    }
+        ap.registrAuth("lol", email, password);
 
-    @Step("Регистрация")
-    void registrAuth(AuthPage ap, String name, String email, String password) {
-        ap.registrAuth(name, email, password);
-    }
-
-    @Step("Проверка: после регистрации открылась страница входа")
-    void checkLoginPage(AuthPage ap) {
         assertTrue(ap.getEnterText().contains("Вход"));
     }
 
@@ -73,12 +49,6 @@ public class RegistrationTest extends BaseTest {
                 given().header("Authorization", token).delete("/auth/user");
             }
         }
-        if (driver != null) {
-            driver.quit();
-        }
-    }
-
-    static Stream<Arguments> order() {
-        return Stream.of(Arguments.of("lol", "lolik@test.ru", "12345678"));
+        super.teardown();
     }
 }

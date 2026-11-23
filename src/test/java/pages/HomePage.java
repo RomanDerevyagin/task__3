@@ -1,16 +1,25 @@
+package pages;
+
 import io.qameta.allure.Step;
 import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
 public class HomePage {
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru";
+    private static final String PROFILE_URL = BASE_URL + "/account/profile";
+
     private WebDriver driver;
     private WebDriverWait wait;
+    private Actions actions;
 
     public HomePage(WebDriver driver){
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.actions = new Actions(driver);
     }
 
     private By mainButtonAuth = By.className("button_button__33qZ0");
@@ -20,7 +29,6 @@ public class HomePage {
     );
     private By constructorButton = By.xpath("//p[text()='Конструктор']");
     private By logo = By.className("AppHeader_header__logo__2D0X2");
-    private By exitButton = By.className("Account_button__14Yp3");
     private By profile = By.xpath("//a[text()='Профиль']");
     private By mainPageTitle = By.xpath("//h1[text()='Соберите бургер']");
 
@@ -33,61 +41,82 @@ public class HomePage {
 
     @Step("Клик по кнопке 'Войти в аккаунт' на главной")
     public void clickMainButtonAuth(){
-        driver.findElement(mainButtonAuth).click();
+        wait.until(ExpectedConditions.elementToBeClickable(mainButtonAuth)).click();
     }
 
     public String getOrderButtonText(){
-        return driver.findElement(orderButton).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(orderButton)).getText();
     }
 
     public String getMainPageText(){
-        return driver.findElement(mainPageTitle).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(mainPageTitle)).getText();
     }
 
     @Step("Клик по кнопке 'Личный кабинет'")
     public void clickPersonalAccountButton() {
-        driver.findElement(personalAccountButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(personalAccountButton)).click();
     }
 
     @Step("Переход в личный кабинет напрямую по URL")
     public void goToProfileDirectly() {
-        driver.get("https://stellarburgers.education-services.ru/account/profile");
+        driver.get(PROFILE_URL);
     }
 
     @Step("Клик по кнопке 'Конструктор'")
     public void clickConstructorButton(){
-        driver.findElement(constructorButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(constructorButton)).click();
     }
 
     @Step("Клик по логотипу")
     public void clickLogo(){
-        driver.findElement(logo).click();
+        wait.until(ExpectedConditions.elementToBeClickable(logo)).click();
     }
 
     @Step("Клик по вкладке 'Соусы'")
     public void clickSous(){
-        driver.findElement(sousTab).click();
+        clickTab(sousTab);
     }
 
     @Step("Клик по вкладке 'Начинки'")
     public void clickNachinki(){
-        driver.findElement(nachinkiTab).click();
+        clickTab(nachinkiTab);
     }
 
     @Step("Клик по вкладке 'Булки'")
     public void clickBulki(){
-        driver.findElement(bulkiTab).click();
+        clickTab(bulkiTab);
+    }
+
+    /** Клик по вкладке через Actions — прокручивает в видимую область, обходит перекрытие. */
+    private void clickTab(By tab) {
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(tab));
+        actions.moveToElement(element).click().perform();
+    }
+
+    @Step("Проверка: заголовок 'Соусы' виден")
+    public boolean isSousTitleVisible() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(sousTitle)).isDisplayed();
+    }
+
+    @Step("Проверка: заголовок 'Начинки' виден")
+    public boolean isNachinkiTitleVisible() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(nachinkiTitle)).isDisplayed();
+    }
+
+    @Step("Проверка: заголовок 'Булки' виден")
+    public boolean isBulkiTitleVisible() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(bulkiTitle)).isDisplayed();
     }
 
     public String getSousText(){
-        return driver.findElement(sousTitle).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(sousTitle)).getText();
     }
 
     public String getNachinkiText(){
-        return driver.findElement(nachinkiTitle).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(nachinkiTitle)).getText();
     }
 
     public String getBulkiText(){
-        return driver.findElement(bulkiTitle).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(bulkiTitle)).getText();
     }
 }

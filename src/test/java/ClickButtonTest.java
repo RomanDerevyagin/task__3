@@ -1,6 +1,9 @@
 import io.qameta.allure.Step;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import pages.AuthPage;
+import pages.HomePage;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,6 +16,7 @@ public class ClickButtonTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Навигация: личный кабинет → конструктор → личный кабинет → логотип")
     public void authTest() {
         AuthPage ap = new AuthPage(driver);
         HomePage hp = new HomePage(driver);

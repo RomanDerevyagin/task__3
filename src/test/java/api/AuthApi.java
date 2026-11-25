@@ -14,18 +14,12 @@ public class AuthApi {
         this.spec = given().header("Content-Type", "application/json");
     }
 
-    public Response register(String email, String password, String name) {
-        String body = String.format(
-                "{\"email\":\"%s\",\"password\":\"%s\",\"name\":\"%s\"}",
-                email, password, name);
-        return spec.body(body).post(BASE_URL + "/auth/register");
+    public Response register(User user) {
+        return spec.body(user).post(BASE_URL + "/auth/register");
     }
 
-    public Response login(String email, String password) {
-        String body = String.format(
-                "{\"email\":\"%s\",\"password\":\"%s\"}",
-                email, password);
-        return spec.body(body).post(BASE_URL + "/auth/login");
+    public Response login(Login login) {
+        return spec.body(login).post(BASE_URL + "/auth/login");
     }
 
     public Response deleteUser(String token) {
@@ -35,7 +29,7 @@ public class AuthApi {
     }
 
     public String getAccessToken(String email, String password) {
-        Response response = login(email, password);
+        Response response = login(new Login(email, password));
         return response.jsonPath().getString("accessToken");
     }
 }

@@ -1,4 +1,6 @@
 import api.AuthApi;
+import api.Login;
+import api.User;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
@@ -56,7 +58,7 @@ public class RegistrationUserTest extends BaseTest {
     @AfterEach
     @Step("Удаление пользователя и закрытие браузера")
     public void teardown() {
-        Response login = authApi.login(email, PASSWORD);
+        Response login = authApi.login(new Login(email, PASSWORD));
         if (login.statusCode() == 200) {
             String token = login.jsonPath().getString("accessToken");
             authApi.deleteUser(token);

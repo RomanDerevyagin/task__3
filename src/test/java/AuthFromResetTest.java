@@ -1,4 +1,5 @@
 import api.AuthApi;
+import api.User;
 import io.qameta.allure.Step;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,7 +23,7 @@ public class AuthFromResetTest extends BaseTest {
     void browser() {
         authApi = new AuthApi();
         email = "authfromreset_" + System.currentTimeMillis() + "@test.ru";
-        authApi.register(email, PASSWORD, NAME);
+        authApi.register(new User(email, PASSWORD, NAME));
         browserStart();
     }
 

@@ -18,23 +18,23 @@ public class ClickIngredientsTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Клик по вкладке 'Соусы' показывает заголовок 'Соусы'")
-    void clickSousShowsSousTitle() {
+    @DisplayName("Клик по вкладке 'Соусы'")
+    void clickSousActivatesTab() {
         hp.clickSous();
-        assertTrue(hp.isSousTitleVisible());
+        assertTrue(hp.isSousTabActive());
     }
 
     @Test
-    @DisplayName("Клик по вкладке 'Начинки' показывает заголовок 'Начинки'")
-    void clickNachinkiShowsNachinkiTitle() {
+    @DisplayName("Клик по вкладке 'Начинки'")
+    void clickNachinkiActivatesTab() {
         hp.clickNachinki();
-        assertTrue(hp.isNachinkiTitleVisible());
+        assertTrue(hp.isNachinkiTabActive());
     }
 
     @Test
-    @DisplayName("Клик по вкладке 'Булки' показывает заголовок 'Булки'")
-    void clickBulkiShowsBulkiTitle() {
+    @DisplayName("Клик по вкладке 'Булки'")
+    void clickBulkiActivatesTab() {
         hp.clickBulki();
-        assertTrue(hp.isBulkiTitleVisible());
+        assertTrue(hp.isBulkiTabActive());
     }
 }

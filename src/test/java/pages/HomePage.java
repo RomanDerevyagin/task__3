@@ -11,6 +11,7 @@ import java.time.Duration;
 public class HomePage {
     private static final String BASE_URL = "https://stellarburgers.education-services.ru";
     private static final String PROFILE_URL = BASE_URL + "/account/profile";
+    private static final String ACTIVE_TAB_CLASS = "tab_tab_type_current";
 
     private WebDriver driver;
     private WebDriverWait wait;
@@ -32,12 +33,9 @@ public class HomePage {
     private By profile = By.xpath("//a[text()='Профиль']");
     private By mainPageTitle = By.xpath("//h1[text()='Соберите бургер']");
 
-    private By sousTab = By.xpath("//span[text()='Соусы']");
-    private By nachinkiTab = By.xpath("//span[text()='Начинки']");
-    private By bulkiTab = By.xpath("//span[text()='Булки']");
-    private By sousTitle = By.xpath("//h2[text()='Соусы']");
-    private By bulkiTitle = By.xpath("//h2[text()='Булки']");
-    private By nachinkiTitle = By.xpath("//h2[text()='Начинки']");
+    private By sousTab = By.xpath("//div[contains(@class,'tab_tab') and .//span[text()='Соусы']]");
+    private By nachinkiTab = By.xpath("//div[contains(@class,'tab_tab') and .//span[text()='Начинки']]");
+    private By bulkiTab = By.xpath("//div[contains(@class,'tab_tab') and .//span[text()='Булки']]");
 
     @Step("Клик по кнопке 'Войти в аккаунт' на главной")
     public void clickMainButtonAuth(){
@@ -87,36 +85,26 @@ public class HomePage {
         clickTab(bulkiTab);
     }
 
-    /** Клик по вкладке через Actions — прокручивает в видимую область, обходит перекрытие. */
     private void clickTab(By tab) {
         WebElement element = wait.until(ExpectedConditions.elementToBeClickable(tab));
         actions.moveToElement(element).click().perform();
     }
 
-    @Step("Проверка: заголовок 'Соусы' виден")
-    public boolean isSousTitleVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(sousTitle)).isDisplayed();
+    @Step("Проверка: вкладка 'Соусы' активна")
+    public boolean isSousTabActive() {
+        return wait.until(ExpectedConditions.attributeContains(
+                sousTab, "class", ACTIVE_TAB_CLASS));
     }
 
-    @Step("Проверка: заголовок 'Начинки' виден")
-    public boolean isNachinkiTitleVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(nachinkiTitle)).isDisplayed();
+    @Step("Проверка: вкладка 'Начинки' активна")
+    public boolean isNachinkiTabActive() {
+        return wait.until(ExpectedConditions.attributeContains(
+                nachinkiTab, "class", ACTIVE_TAB_CLASS));
     }
 
-    @Step("Проверка: заголовок 'Булки' виден")
-    public boolean isBulkiTitleVisible() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(bulkiTitle)).isDisplayed();
-    }
-
-    public String getSousText(){
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(sousTitle)).getText();
-    }
-
-    public String getNachinkiText(){
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(nachinkiTitle)).getText();
-    }
-
-    public String getBulkiText(){
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(bulkiTitle)).getText();
+    @Step("Проверка: вкладка 'Булки' активна")
+    public boolean isBulkiTabActive() {
+        return wait.until(ExpectedConditions.attributeContains(
+                bulkiTab, "class", ACTIVE_TAB_CLASS));
     }
 }
